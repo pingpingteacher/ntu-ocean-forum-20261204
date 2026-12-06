@@ -233,42 +233,105 @@ html[lang=en] .frame:empty::after{content:"Event clip coming soon"}
   border-radius: 50%;
   outline: 1px solid var(--line);
   outline-offset: 2px;
-  background: var(--bg) url("assets/forum-poster.jpg") no-repeat;
-  /* Centers and diameters below are in pixels of the 1080 × 1350 poster. */
-  background-size: calc(1080 / var(--portrait-diameter) * 100%) auto;
+  background: var(--bg) var(--portrait-image, url("assets/forum-poster.jpg")) no-repeat;
+  /* Crop measurements are in pixels of each portrait's source artwork. */
+  background-size: calc(var(--portrait-source-width, 1080) / var(--portrait-diameter) * 100%) auto;
   background-position:
-    calc((var(--portrait-x) - var(--portrait-diameter) / 2) / (1080 - var(--portrait-diameter)) * 100%)
-    calc((var(--portrait-y) - var(--portrait-diameter) / 2) / (1350 - var(--portrait-diameter)) * 100%);
+    calc((var(--portrait-x) - var(--portrait-diameter) / 2) / (var(--portrait-source-width, 1080) - var(--portrait-diameter)) * 100%)
+    calc((var(--portrait-y) - var(--portrait-diameter) / 2) / (var(--portrait-source-height, 1350) - var(--portrait-diameter)) * 100%);
 }
 .speaker-tseng { --portrait-x: 573; --portrait-y: 968; --portrait-diameter: 228; }
 .speaker-jan { --portrait-x: 855; --portrait-y: 565; --portrait-diameter: 258; }
 .speaker-lai { --portrait-x: 149; --portrait-y: 1052; --portrait-diameter: 130; }
 .speaker-tang { --portrait-x: 855; --portrait-y: 980; --portrait-diameter: 248; }
-.speaker-kenneth { --portrait-x: 247; --portrait-y: 902; --portrait-diameter: 158; }
 .speaker-hsu { --portrait-x: 366; --portrait-y: 1033; --portrait-diameter: 154; }
-.panel-speakers {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .6rem;
-  margin: .95rem 0 1rem;
+.speaker-judy {
+  --portrait-image: url("assets/afternoon-taiwan-palau.jpg");
+  --portrait-source-width: 2668;
+  --portrait-source-height: 1512;
+  --portrait-x: 697;
+  --portrait-y: 696;
+  --portrait-diameter: 320;
+}
+.speaker-adam {
+  --portrait-image: url("assets/afternoon-uk.jpg");
+  --portrait-source-width: 2662;
+  --portrait-source-height: 1488;
+  --portrait-x: 568;
+  --portrait-y: 702;
+  --portrait-diameter: 760;
+}
+
+.afternoon-intro,
+.afternoon-recap { grid-column: 1 / -1; }
+.afternoon-intro h2 { max-width: 27ch; margin-bottom: 0; }
+.afternoon-recap h3 { margin-bottom: .65rem; }
+.afternoon-sessions,
+.afternoon-speakers {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.panel-speakers li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .5rem;
-  font-size: .9rem;
-  font-weight: 700;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-  text-align: center;
+.afternoon-sessions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem;
 }
-.panel-speakers .speaker-portrait { width: min(100%, 4.25rem); }
+.afternoon-card {
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  border: 1px solid #aecbd2;
+  border-radius: .85rem;
+  background: linear-gradient(150deg, #f5faf9, #e5f0f2);
+  color: #183846;
+}
+.session-time {
+  margin: 0 0 .28rem;
+  color: #225c77;
+  font-size: .93rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.afternoon-card h4 {
+  margin: 0 0 1rem;
+  font: 700 clamp(1.18rem, 1.6vw, 1.52rem) / 1.3 var(--serif);
+}
+.afternoon-speakers { display: grid; gap: .85rem; }
+.afternoon-speakers li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+}
+.afternoon-speakers .speaker-portrait { width: 3.25rem; outline-color: #779ba8; }
+.afternoon-speakers strong { display: block; line-height: 1.4; }
+.afternoon-speakers p {
+  margin: .18rem 0 0;
+  color: #405e69;
+  font-size: .88rem;
+  line-height: 1.45;
+}
+.afternoon-card .session-recap-link { color: #195673; font-weight: 650; }
+.afternoon-memory { margin-top: .85rem; scroll-margin-top: 5rem; }
+.afternoon-resource { margin: .7rem 0 0; }
+.afternoon-chapter > .memory { grid-column: auto; grid-template-columns: 1fr; margin-top: 0; }
+@media (max-width: 880px) {
+  .afternoon-sessions { grid-template-columns: minmax(0, 1fr); }
+}
 .journal-kicker{display:block}
 
-.hero p.recap-note{font-size:.95rem;color:#c9e4e1;margin-bottom:.8rem}
+.hero p.recap-note{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;font-size:.95rem;color:#c9e4e1;margin-bottom:.8rem}
+.frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #071c23;
+}
+@media (min-width: 701px) {
+  .kuroshio-video { grid-template-columns: min(43%, 26rem) minmax(0, 1fr); }
+}
 
 .site-footer .event-organizer{flex-basis:100%;border-bottom:1px solid var(--line);padding:0 0 1rem}
 .event-organizer h2{font:700 .9rem/1.5 var(--sans);color:var(--muted);margin:0 0 .35rem}

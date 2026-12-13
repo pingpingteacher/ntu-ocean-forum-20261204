@@ -320,7 +320,29 @@ html[lang=en] .frame:empty::after{content:"Event clip coming soon"}
 }
 .journal-kicker{display:block}
 
-.hero p.recap-note{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;font-size:.95rem;color:#c9e4e1;margin-bottom:.8rem}
+.hero p.recap-note, .event-cover .recap-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  font-size: .95rem;
+  color: #c9e4e1;
+}
+.hero p.recap-note { margin-bottom: .8rem; }
+.event-cover {
+  max-width: 48rem;
+  margin-block: clamp(1rem, 3vw, 1.75rem);
+}
+.event-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .8rem;
+}
+.event-cover .recap-note {
+  margin-top: .65rem;
+  font-size: 1rem;
+}
+.event-cover a { font-weight: 700; }
 .frame video {
   position: absolute;
   inset: 0;
